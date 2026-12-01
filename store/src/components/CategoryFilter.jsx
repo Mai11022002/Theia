@@ -1,31 +1,10 @@
-import { useEffect, useState } from "react";
-import { fetchCategories } from '../api/products'
+import { useCategories } from '../hooks/useProducts'
 
 export default function CategoryFilter({ selected, onSelect }) {
-    const [categories, setCategories] = useState([])
-    const [loading, setLoading] = useState(true)
+    // Cached by TanStack Query like the products, so returning to this page doesn't refetch
+    const { data: categories = [], isLoading } = useCategories()
 
-    useEffect(() => {
-        let cancelled = false
-
-        async function loadCategories() {
-            try {
-                const data = await fetchCategories()
-                if (!cancelled) setCategories(data)
-            } catch {
-                if (!cancelled) setCategories([])
-            } finally {
-                if (!cancelled) setLoading(false)
-            }
-        }
-
-        loadCategories()
-        return () => {
-            cancelled = true
-        }
-    }, [])
-
-    if (loading) {
+    if (isLoading) {
         return <div className="h-9 w-64 animate-pulse rounded-full bg-slate-200" />
     }
 

@@ -28,7 +28,17 @@ export default function ProductDetailPage() {
                 </div>
             )}
 
-            {isError && (
+            {isError && error.notFound && (
+                <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
+                    <p className="text-lg font-semibold text-slate-900">Product not found</p>
+                    <p className="mt-1 text-sm text-slate-500">This product doesn't exist or may have been removed.</p>
+                    <Link to="/" className="mt-4 inline-block text-sm font-medium text-slate-900 underline">
+                        Browse products
+                    </Link>
+                </div>
+            )}
+
+            {isError && !error.notFound && (
                 <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                     Failed to load product: {error.message}
                 </div>
